@@ -5,16 +5,20 @@
         <form method="POST">
             {% csrf_token %}
             <input type="hidden" name="action" value="text_box_off">
-            <button class="button" type="submit">
-                <p>Turn todo list OFF</p>
+            <button class="menu_item" type="submit">
+                <span class="menu_item_icon" aria-hidden="true">☑</span>
+                <span>Turn todo list off</span>
+                <span class="menu_item_arrow" aria-hidden="true">→</span>
             </button>
         </form>
     {% else %}
         <form method="POST">
             {% csrf_token %}
             <input type="hidden" name="action" value="text_box_on">
-            <button class="button" type="submit">
-                <p>Turn todo list ON</p>
+            <button class="menu_item" type="submit">
+                <span class="menu_item_icon" aria-hidden="true">☑</span>
+                <span>Turn todo list on</span>
+                <span class="menu_item_arrow" aria-hidden="true">→</span>
             </button>
         </form>
     {% endif %}
@@ -78,7 +82,19 @@
                 {% endif %}
             </form>
         {% endif %}
+        <form method="POST" style="text-align: center;">
+            {% csrf_token %}
+            <input
+                type="hidden"
+                name="Delete_Streak_Id"
+                value="{{ streak.id }}"
+            >
 
+            <input type="hidden" name="action" value="Delete_Streak_Id">
+                <button type="submit" class="button button-danger">
+                    Delete {{ streak.name }} Streak
+                </button>
+        </form>
         {% if streak.completed_today %}
 
             <div style="text-align: center;">
@@ -170,7 +186,88 @@
 
 {% endfor %}
 {% else %}
-    <h2 style="color: white; text-align: center;">Please login or signup with the top right button</h2>
+    <section class="landing" aria-labelledby="landing-title">
+        <div class="landing_hero">
+            <div class="landing_copy">
+                <p class="landing_kicker">BUILD MOMENTUM ONE DAY AT A TIME</p>
+                <h1 id="landing-title">Turn small wins into a streak you can be proud of.</h1>
+                <p class="landing_subtitle">
+                    Create daily habits, mark each success, and watch your consistency grow.
+                </p>
+
+                <div class="landing_actions">
+                    <a class="button landing_primary" href="{% url 'signup' %}">
+                        Start for free
+                    </a>
+                    <a class="landing_secondary" href="{% url 'login' %}">
+                        I already have an account
+                    </a>
+                </div>
+
+                <div class="landing_trust">
+                    <span>Simple</span>
+                    <span>Private</span>
+                    <span>Built for consistency</span>
+                </div>
+            </div>
+
+            <div class="landing_preview" aria-label="Example streak dashboard">
+                <div class="preview_glow"></div>
+                <div class="preview_card">
+                    <div class="preview_header">
+                        <span class="preview_icon">🔥</span>
+                        <div>
+                            <p>YOUR DAILY STREAK</p>
+                            <h2>Stay consistent</h2>
+                        </div>
+                    </div>
+
+                    <div class="preview_count">
+                        <strong>12</strong>
+                        <span>days</span>
+                    </div>
+
+                    <div class="preview_days" aria-hidden="true">
+                        <span class="done">✓</span>
+                        <span class="done">✓</span>
+                        <span class="done">✓</span>
+                        <span class="done">✓</span>
+                        <span class="done">✓</span>
+                        <span class="today">6</span>
+                        <span>7</span>
+                    </div>
+
+                    <button type="button" class="preview_complete" tabindex="-1">
+                        Complete today
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="landing_features">
+            <article class="feature_card">
+                <span class="feature_icon">✓</span>
+                <div>
+                    <h2>Show up daily</h2>
+                    <p>One simple check-in keeps your habit moving forward.</p>
+                </div>
+            </article>
+            <article class="feature_card">
+                <span class="feature_icon">📅</span>
+                <div>
+                    <h2>See your progress</h2>
+                    <p>Track completed days on a clear calendar at a glance.</p>
+                </div>
+            </article>
+            <article class="feature_card">
+                <span class="feature_icon">🎉</span>
+                <div>
+                    <h2>Celebrate wins</h2>
+                    <p>Turn consistency into a rewarding daily ritual.</p>
+                </div>
+            </article>
+        </div>
+    </section>
 {% endif %}
 <script>
 const button = document.getElementById("celebrateBtn");

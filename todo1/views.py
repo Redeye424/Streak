@@ -78,7 +78,13 @@ def home(request):
                 profile.text_box_on = False
                 profile.save(update_fields=["text_box_on"])
                 return redirect("home")
-
+            
+            if action == "Delete_Streak_Id":
+                streak_id = request.POST.get("Delete_Streak_Id")
+                streak = Streak.objects.get(id=streak_id, profile=profile)
+                streak.delete()
+                return redirect("home")
+            
             if action == "complete_streak":
                 streak_id = request.POST.get("streak_id")
                 streak = Streak.objects.get(id=streak_id, profile=profile)
