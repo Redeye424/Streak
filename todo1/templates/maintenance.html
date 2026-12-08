@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Monthly Maintenance | Streak{% endblock %}
+
+{% block content %}
+<style>
+    .maintenance_page {
+        width: min(720px, calc(100% - 32px));
+        margin: 48px auto;
+        padding: clamp(24px, 5vw, 48px);
+        border: 1px solid rgba(255, 255, 255, .1);
+        border-radius: 24px;
+        background: rgba(31, 41, 55, .94);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+    }
+
+    .maintenance_page h1 {
+        margin: 0;
+        font-size: clamp(34px, 6vw, 54px);
+        line-height: 1.08;
+    }
+
+    .maintenance_page > p:not(.landing_kicker) {
+        color: #d1d5db;
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .maintenance_email {
+        display: inline-block;
+        padding: 12px 16px;
+        border: 1px dashed rgba(147, 197, 253, .65);
+        border-radius: 12px;
+        color: #bfdbfe;
+        font-weight: 800;
+    }
+
+    .maintenance_note {
+        color: #9ca3af !important;
+        font-size: 14px !important;
+    }
+</style>
+<section class="maintenance_page" aria-labelledby="maintenance-title">
+    <p class="landing_kicker">A NOTE ABOUT THE FREE SERVICE</p>
+    <h1 id="maintenance-title">This free site needs monthly maintenance.</h1>
+    <p>
+        Streak is free to use and has no ads. To keep it running, the site needs
+        maintenance each month and may be temporarily offline during that time.
+    </p>
+    <p>
+        If the site needs to be turned back on after maintenance, email:
+    </p>
+    <p class="maintenance_email">[Add contact email here]</p>
+    <p class="maintenance_note">
+        Replace this placeholder with the email address people should contact.
+    </p>
+    <a class="button landing_primary" href="{% url 'home' %}">Back to Streak</a>
+</section>
+{% endblock %}

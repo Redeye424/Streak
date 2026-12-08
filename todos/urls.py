@@ -29,6 +29,10 @@ urlpatterns = [
 
     path('make_streak/', views.create_streak, name='create_streak'),
 
+    path('todos/', views.todos_page, name='todos'),
+    path('todos/api/', views.todos_api, name='todos_api'),
+    path('todos/hook/<str:token>/', views.todo_hook, name='todo_hook'),
+
     path("accounts/", include('django.contrib.auth.urls')),
 
     path('admin/', admin.site.urls),
