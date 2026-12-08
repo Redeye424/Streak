@@ -131,6 +131,14 @@
                 {% endif %}
             </form>
         {% endif %}
+        <form method="POST" style="text-align: center;">
+            {% csrf_token %}
+            <input type="hidden" name="Delete_Streak_Id" value="{{ streak.id }}">
+            <input type="hidden" name="action" value="Delete_Streak_Id">
+            <button type="submit" class="button button-danger">
+                Delete {{ streak.name }} Streak
+            </button>
+        </form>
         {% if streak.completed_today %}
 
             <div style="text-align: center;">
@@ -427,7 +435,6 @@
                 </div>
             </article>
         </div>
-
     </section>
 {% endif %}
 {% if user.is_authenticated %}

@@ -149,6 +149,7 @@ def home(request):
                 streak = get_object_or_404(Streak, id=streak_id, profile=profile)
                 streak.delete()
                 return redirect("home")
+                return redirect("home")
 
             if action == "complete_streak":
                 # Used by streaks that have ratings turned off (one tap, no questions).
