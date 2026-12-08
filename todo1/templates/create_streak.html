@@ -1,5 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Make Todo{% endblock %}
+{% load static %}
+{% block title %}Make Streak{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'todo1/streak.css' %}?v=2">{% endblock %}
 
 {% block content %}
 
@@ -10,7 +12,7 @@
 <h1>Welcome, {{ user.username }}!</h1>
 <h1>Make a new Streak</h1>
 
-<form method="post">
+<form method="post" class="new_streak_form">
 
 {% csrf_token %}
         <div class="todo_section">
@@ -19,19 +21,46 @@
             type="text"
             id="name"
             name="name"
+            value="{{ name }}"
+            maxlength="100"
             required
             class="oval_textbox">
 
     </div>
 
+    <div class="rating_setup">
+        <label class="switch_row">
+            <span>
+                <strong>Rate how I did each day</strong>
+                <small>Pick a score when you finish a day. Better days glow brighter on the calendar.</small>
+            </span>
+            <input type="checkbox" name="rating_enabled" id="rating_enabled" class="switch"{% if rating_enabled %} checked{% endif %}>
+        </label>
+
+        <div class="scale_row" id="scaleRow">
+            <label>Lowest
+                <input type="number" name="rating_min" id="rating_min" value="{{ rating_min }}" min="0" max="99" class="scale_input">
+            </label>
+            <span class="scale_to">to</span>
+            <label>Highest
+                <input type="number" name="rating_max" id="rating_max" value="{{ rating_max }}" min="1" max="100" class="scale_input">
+            </label>
+        </div>
+
+        <div class="scale_preview" id="scalePreview" aria-hidden="true"></div>
+    </div>
+
     <button class="button" type="submit">
         Create Streak
     </button>
-    {% if form.errors %}
-        <div class="error">
-            {{ form.errors }}
+    {% if error %}
+        <div class="error" role="alert">
+            {{ error }}
         </div>
     {% endif %}
+</form>
+</div>
+<script src="{% static 'todo1/streak.js' %}?v=1"></script>
 {% else %}
     <h2 style="color: white; text-align: center;">Please login or signup with the top right button</h2>
 {% endif %}
