@@ -137,6 +137,7 @@
             var btn = event.target.closest(".seg_btn");
             if (!btn) { return; }
             setMode(btn.dataset.done === "1" ? "done" : (btn.dataset.done === "rest" ? "rest" : "undone"));
+        }
         });
 
         els.cancel.addEventListener("click", function () { closeDialog(dayDialog); });

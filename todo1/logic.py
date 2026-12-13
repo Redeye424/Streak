@@ -31,6 +31,7 @@ def streak_run(completed_dates, today, rest_dates=()):
     completed day. It is still alive if that day is today or yesterday
     (today can still be completed); otherwise the count is 0.
 
+
     ``rest_dates`` are days scored 0: they keep the run unbroken (no gap)
     but they are not added to the count.
     """

@@ -368,6 +368,7 @@ def home(request):
             ]
             streak.rest_days_total = len(rest_days)
 
+
             if streak.id == streak_events.get("increased"):
                 week_row = []
                 for offset in range(6, -1, -1):

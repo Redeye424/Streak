@@ -261,6 +261,7 @@
                 </div>
             {% endif %}
 
+
             <div class="streak_actions">
                 <button type="button" class="button button-secondary js-rating-settings">
                     ⚙ Rating{% if streak.rating_enabled %}: {{ streak.rating_min }}–{{ streak.rating_max }}{% else %}: off{% endif %}
@@ -349,6 +350,7 @@
                     <label class="comment_label" for="dayComment">Comment <span class="muted">(optional)</span></label>
                     <textarea name="comment" id="dayComment" class="comment_input" rows="2" maxlength="500" placeholder="How did it go? Anything to remember?"></textarea>
                 </div>
+
 
                 <div class="site_confirm_actions">
                     <button type="button" class="confirm_cancel" id="dayCancel">Cancel</button>
