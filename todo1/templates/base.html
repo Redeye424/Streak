@@ -8,11 +8,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Streak">
     <link rel="apple-touch-icon" href="{% static 'todo1/icons/icon-192.png' %}?v=6">
-    <link rel="stylesheet" href="{% static 'todo1/style.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'todo1/style.css' %}?v=13">
+    {% block head %}{% endblock %}
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Streak{% endblock %}</title>
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
     <div class="bg-pattern">
     <!-- Pentagons -->
     <span class="pentagon" style="--x:5%; --y:8%; --s:40px; --r:12deg;"></span>
@@ -63,33 +64,82 @@
 <!-- Pop-up Box -->
 <dialog id="myPopup">
     {% if user.is_authenticated %}
-    <form method="POST" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <input type="hidden" name="action" value="logout">
-        <button class="button" type="submit">
-            logout
-        </button>
-    </form>
-    <form method="POST" action="{% url 'create_streak' %}">
-        {% csrf_token %}
-        <button class="button" type="submit">
-            New Streak
-        </button>
-    </form>
-    {% block popup_actions %}{% endblock %}
+    <div class="dropdown_menu">
+        <div class="menu_profile">
+            <span class="menu_avatar" aria-hidden="true">{{ user.username|first|upper }}</span>
+            <div class="menu_profile_copy">
+                <span class="menu_eyebrow">YOUR SPACE</span>
+                <strong>{{ user.username }}</strong>
+            </div>
+        </div>
+
+        <div class="menu_actions">
+            <form method="POST" action="{% url 'home' %}">
+                {% csrf_token %}
+                <button class="menu_item" type="submit">
+                    <span class="menu_item_icon" aria-hidden="true">⌂</span>
+                    <span>Dashboard</span>
+                    <span class="menu_item_arrow" aria-hidden="true">→</span>
+                </button>
+            </form>
+            <form method="POST" action="{% url 'create_streak' %}">
+                {% csrf_token %}
+                <button class="menu_item" type="submit">
+                    <span class="menu_item_icon" aria-hidden="true">＋</span>
+                    <span>New streak</span>
+                    <span class="menu_item_arrow" aria-hidden="true">→</span>
+                </button>
+            </form>
+            <a class="menu_item menu_link" href="{% url 'todos' %}">
+                <span class="menu_item_icon" aria-hidden="true">✓</span>
+                <span>Todos</span>
+                <span class="menu_item_arrow" aria-hidden="true">→</span>
+            </a>
+            {% block popup_actions %}{% endblock %}
+        </div>
+
+        <div class="menu_footer">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="logout">
+                <button class="menu_item menu_logout" type="submit">
+                    <span class="menu_item_icon" aria-hidden="true">↪</span>
+                    <span>Log out</span>
+                </button>
+            </form>
+        </div>
+    </div>
     {% else %}
-    <form method="POST" action="{% url 'signup' %}">
-        {% csrf_token %}
-        <button class="button" type="submit">
-            Join Now
-        </button>
-    </form>
-    <form method="POST" action="{% url 'login' %}">
-        {% csrf_token %}
-        <button class="button" type="submit">
-            Hop Back In
-        </button>
-    </form>
+    <div class="dropdown_menu">
+        <div class="menu_profile">
+            <span class="menu_avatar" aria-hidden="true">🔥</span>
+            <div class="menu_profile_copy">
+                <span class="menu_eyebrow">WELCOME</span>
+                <strong>Welcome to Streak</strong>
+            </div>
+        </div>
+
+        <div class="menu_actions">
+            <a class="menu_item menu_link" href="{% url 'home' %}">
+                <span class="menu_item_icon" aria-hidden="true">⌂</span>
+                <span>Home</span>
+                <span class="menu_item_arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="menu_item menu_link" href="{% url 'login' %}">
+                <span class="menu_item_icon" aria-hidden="true">↪</span>
+                <span>Log in</span>
+                <span class="menu_item_arrow" aria-hidden="true">→</span>
+            </a>
+            <form method="POST" action="{% url 'signup' %}">
+                {% csrf_token %}
+                <button class="menu_item" type="submit">
+                    <span class="menu_item_icon" aria-hidden="true">＋</span>
+                    <span>Start for free</span>
+                    <span class="menu_item_arrow" aria-hidden="true">→</span>
+                </button>
+            </form>
+        </div>
+    </div>
     {% endif %}
 </dialog>
 
