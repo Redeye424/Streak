@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Todos{% endblock %}
+{% block head %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+    <link rel="stylesheet" href="{% static 'todo1/todos.css' %}?v=3">
+{% endblock %}
+
+{% block content %}
+<div class="todos_app" id="todosApp" data-api="{% url 'todos_api' %}">
+    {% csrf_token %}
+
+    <header class="todos_head">
+        <div class="ring" id="ring" role="img" aria-label="Today's progress">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+                <circle class="ring_track" cx="40" cy="40" r="34"></circle>
+                <circle class="ring_fill" id="ringFill" cx="40" cy="40" r="34"></circle>
+            </svg>
+            <div class="ring_text"><strong id="ringDone">0</strong><span>/<b id="ringTotal">0</b></span></div>
+        </div>
+        <div class="head_copy">
+            <h1>Todos</h1>
+            <p id="headLine">&nbsp;</p>
+        </div>
+        <button type="button" class="button btn_new" id="newTodoBtn">+ New todo</button>
+    </header>
+
+    <section class="chart_card" aria-labelledby="chartTitle">
+        <div class="chart_top">
+            <h2 id="chartTitle">Last 14 days</h2>
+            <p id="chartSummary"></p>
+        </div>
+        <div class="bars" id="bars" role="img" aria-label="Todos finished each day for the last 14 days"></div>
+    </section>
+
+    <section id="todoList" class="todo_lists"></section>
+
+    <div class="empty_state" id="emptyState" hidden>
+        <div class="empty_owl" aria-hidden="true">📝</div>
+        <h2>No todos yet</h2>
+        <p>Make one that repeats, split it into steps, or connect it to a streak or a course.</p>
+        <button type="button" class="button btn_new" id="emptyNewBtn">Create your first todo</button>
+    </div>
+</div>
+
+<div class="goal_banner" id="goalBanner" role="status" aria-live="polite" hidden>
+    <span class="goal_icon" aria-hidden="true">🏆</span>
+    <div><strong>Daily goal complete!</strong><span id="goalText"></span></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- New todo -->
+<dialog id="todoDialog" class="site_confirm_dialog todo_dialog" aria-labelledby="tdHeading">
+    <form id="todoForm" class="td_form" novalidate>
+        <h2 id="tdHeading">New todo</h2>
+
+        <label class="fld">
+            <span class="fld_label">What do you want to do?</span>
+            <input id="tdTitle" class="td_input" maxlength="200" autocomplete="off" placeholder="e.g. Practice coding">
+        </label>
+
+        <div class="fld">
+            <span class="fld_label">Repeat</span>
+            <div class="pills" id="tdRepeat" role="radiogroup" aria-label="Repeat">
+                <button type="button" class="pill active" data-value="none" role="radio" aria-checked="true">Never</button>
+                <button type="button" class="pill" data-value="daily" role="radio" aria-checked="false">Daily</button>
+                <button type="button" class="pill" data-value="weekly" role="radio" aria-checked="false">Weekly</button>
+                <button type="button" class="pill" data-value="monthly" role="radio" aria-checked="false">Monthly</button>
+            </div>
+
+            <div class="td_sub" id="tdWeekly" hidden>
+                <div class="days" id="tdDays" role="group" aria-label="Days of the week">
+                    <button type="button" class="day_chip" data-day="0" aria-pressed="false" title="Monday">M</button>
+                    <button type="button" class="day_chip" data-day="1" aria-pressed="false" title="Tuesday">T</button>
+                    <button type="button" class="day_chip" data-day="2" aria-pressed="false" title="Wednesday">W</button>
+                    <button type="button" class="day_chip" data-day="3" aria-pressed="false" title="Thursday">T</button>
+                    <button type="button" class="day_chip" data-day="4" aria-pressed="false" title="Friday">F</button>
+                    <button type="button" class="day_chip" data-day="5" aria-pressed="false" title="Saturday">S</button>
+                    <button type="button" class="day_chip" data-day="6" aria-pressed="false" title="Sunday">S</button>
+                </div>
+            </div>
+
+            <div class="td_sub" id="tdMonthly" hidden>
+                <label class="inline_field">Day of the month
+                    <input type="number" id="tdMonthDay" class="td_input td_small" min="1" max="31">
+                </label>
+            </div>
+
+            <div class="td_sub" id="tdDue">
+                <label class="inline_field">Due date <em>(optional)</em>
+                    <input type="date" id="tdDueDate" class="td_input td_date">
+                </label>
+            </div>
+        </div>
+
+        <div class="fld" id="tdPartsField">
+            <span class="fld_label">Steps <em>(optional: tick them off one by one)</em></span>
+            <ul class="td_parts" id="tdParts"></ul>
+            <button type="button" class="link_btn" id="tdAddPart">+ Add a step</button>
+        </div>
+
+        <div class="fld">
+            <span class="fld_label">Connect it to something</span>
+            <div class="pills" id="tdLink" role="radiogroup" aria-label="Connection">
+                <button type="button" class="pill active" data-value="none" role="radio" aria-checked="true">Nothing</button>
+                <button type="button" class="pill" data-value="streak" role="radio" aria-checked="false">A streak</button>
+                <button type="button" class="pill" data-value="external" role="radio" aria-checked="false">A site or course</button>
+            </div>
+
+            <div class="td_sub" id="tdLinkStreak" hidden>
+                <select id="tdStreakSelect" class="td_input"></select>
+                <p class="hint" id="tdStreakHint">This todo finishes by itself whenever you complete that streak for the day.</p>
+            </div>
+
+            <div class="td_sub" id="tdLinkExternal" hidden>
+                <input id="tdLinkName" class="td_input" maxlength="100" placeholder="Name, e.g. Python course" autocomplete="off">
+                <input id="tdLinkUrl" class="td_input" maxlength="200" placeholder="Link, e.g. https://example.com/course" inputmode="url" autocomplete="off">
+                <p class="hint">You'll get a private link that the site (or an automation like Zapier) can call to report your progress. You can also slide the progress yourself.</p>
+            </div>
+        </div>
+
+        <p class="td_error" id="tdError" role="alert" hidden></p>
+
+        <div class="site_confirm_actions">
+            <button type="button" class="confirm_cancel" id="tdCancel">Cancel</button>
+            <button type="submit" class="confirm_save" id="tdSave">Create todo</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- How to connect a site or course -->
+<dialog id="hookDialog" class="site_confirm_dialog todo_dialog" aria-labelledby="hookHeading">
+    <div class="td_form">
+        <h2 id="hookHeading">Connect <span id="hookName"></span></h2>
+        <p class="hint">Have the site, course or automation send a <strong>POST</strong> request to this private link whenever your progress changes. Anyone with the link can update this todo, so keep it to yourself.</p>
+        <div class="copy_row">
+            <input id="hookUrl" class="td_input" readonly aria-label="Private progress link">
+            <button type="button" class="confirm_save copy_btn" id="hookCopy">Copy</button>
+        </div>
+        <p class="fld_label">Send one of these</p>
+        <pre class="code_box">{"percent": 40}
+{"completed": 12, "total": 30}
+{"done": true}</pre>
+        <p class="fld_label">Example</p>
+        <pre class="code_box" id="hookExample"></pre>
+        <div class="site_confirm_actions">
+            <button type="button" class="confirm_cancel" id="hookClose">Close</button>
+        </div>
+    </div>
+</dialog>
+
+{{ state|json_script:"todo-state" }}
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="{% static 'todo1/todos.js' %}?v=2"></script>
+{% endblock %}
