@@ -22,12 +22,17 @@ urlpatterns = [
     path('', views.home, name='home'),
 
     path("accounts/signup/", views.signup, name="signup"),
+    path("llms.txt", views.llms_txt, name="llms_txt"),
     path("about_us", views.about_us, name="about_us"),
 
     path("accounts/login/", views.CustomLoginView.as_view(), name="login"),
     path("accounts/logout/", views.accounts, name="logout"),
 
     path('make_streak/', views.create_streak, name='create_streak'),
+
+    path('todos/', views.todos_page, name='todos'),
+    path('todos/api/', views.todos_api, name='todos_api'),
+    path('todos/hook/<str:token>/', views.todo_hook, name='todo_hook'),
 
     path("accounts/", include('django.contrib.auth.urls')),
 

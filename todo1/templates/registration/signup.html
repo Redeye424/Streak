@@ -9,7 +9,7 @@
 
 <h2>Sign up</h2>
 
-<form method="post">
+<form method="post" id="signupForm">
     {% csrf_token %}
 
     <p>
@@ -114,5 +114,17 @@
 </form>
 
 </div>
+
+<script>
+/* stop a double tap from sending the form twice */
+(function () {
+    var f = document.getElementById("signupForm");
+    if (!f) { return; }
+    f.addEventListener("submit", function () {
+        var b = f.querySelector('button[type="submit"]');
+        if (b) { b.disabled = true; b.textContent = "Creating…"; }
+    });
+})();
+</script>
 
 {% endblock %}
